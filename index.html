@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحسيني — اللغة العربية أولى ثانوي (الترم الأول)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #0f2544;
+      --primary-light: #1a3b68;
+      --accent: #d4a017;
+      --accent-soft: #fdf5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 37, 68, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 1.25rem; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(15, 37, 68, 0.15);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: var(--primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .student-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn-link {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    /* Welcome Screen */
+    .welcome-wrap {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 1rem;
+    }
+    .welcome-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--accent);
+    }
+    .welcome-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    .welcome-card h1 { color: var(--primary); font-size: 1.9rem; margin-bottom: 0.35rem; }
+    .welcome-card p { color: var(--muted); margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .input-group { text-align: right; margin-bottom: 1.25rem; }
+    .input-group label { display: block; font-weight: 700; margin-bottom: 0.4rem; color: var(--primary); }
+    .input-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus { border-color: var(--accent); }
+    .error-msg { color: var(--danger); font-size: 0.88rem; margin-top: 0.4rem; display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: none;
+      border-radius: 12px;
+      padding: 0.8rem 1.4rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-accent { background: var(--accent); color: var(--primary); }
+    .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--border); }
+
+    /* Progress Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-bg {
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.6rem;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--accent), #f5c542);
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Lesson Grid */
+    .section-title { color: var(--primary); font-size: 1.3rem; margin: 1.5rem 0 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #8a6404;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .lesson-card h3 { color: var(--primary); font-size: 1.08rem; margin-bottom: 0.25rem; }
+    .lesson-meta { font-size: 0.85rem; color: var(--muted); }
+    .status-done { color: var(--success); font-weight: 700; font-size: 0.85rem; }
+
+    /* Explanation Box */
+    .idea-box {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      margin: 0.9rem 0;
+    }
+    .example-box {
+      background: #f1f5f9;
+      border-right: 4px solid var(--primary);
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      margin: 0.9rem 0;
+    }
+
+    /* Quiz */
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary-light); background: #eff6ff; }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    /* Closing Banner */
+    .closing-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      margin-top: 2rem;
+      border-bottom: 5px solid var(--accent);
+    }
+    .closing-banner h2 { color: var(--accent); font-size: 1.45rem; margin-bottom: 0.5rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">ح</div>
+        <span>الحسيني — اللغة العربية (أولى ثانوي • الترم الأول)</span>
+      </div>
+      <div id="studentHeader" class="student-pill hidden">
+        <span id="welcomeUserText"></span>
+        <button class="btn-link" onclick="logoutStudent()">تغيير الاسم</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1) شاشة الترحيب -->
+  <section id="welcomeScreen" class="welcome-wrap">
+    <div class="welcome-card">
+      <div class="welcome-icon">ح</div>
+      <h1>الحسيني يرحب بكم</h1>
+      <p>يرجى إدخال اسم المستخدم</p>
+      <div class="input-group">
+        <label for="studentNameInput">اسم الطالب:</label>
+        <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." />
+        <div id="nameError" class="error-msg">من فضلك اكتب اسمك أولًا للدخول.</div>
+      </div>
+      <button class="btn btn-primary" onclick="enterPlatform()">ابدأ المذاكرة الآن</button>
+    </div>
+  </section>
+
+  <!-- 2) الصفحة الرئيسية (الدروس) -->
+  <main id="homeScreen" class="container hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <h2 style="color:var(--primary); font-size:1.25rem;">تقدمك في منهج الترم الأول</h2>
+          <p id="progressSummary" style="color:var(--muted); font-size:0.92rem;">0 من 5 دروس مكتملة</p>
+        </div>
+        <button class="btn btn-outline" onclick="resetProgress()" style="padding:0.45rem 0.9rem; font-size:0.85rem;">إعادة تعيين الدرجات</button>
+      </div>
+      <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
+    </div>
+
+    <h2 class="section-title">📚 دروس اللغة العربية — الترم الأول (شرح + أسئلة التقييمات)</h2>
+    <div id="lessonsGrid" class="grid"></div>
+
+    <div class="closing-banner">
+      <h2>الحسيني يتمنى لك التوفيق، ويرجى انتظار تصميم توقع الرياضيات</h2>
+      <p style="opacity:0.9; font-size:0.95rem;">مراجعة مركزة لأهم أفكار وأسئلة تقييمات الصف الأول الثانوي — الترم الأول.</p>
+    </div>
+  </main>
+
+  <!-- 3) شاشة الشرح قبل حل الدرس -->
+  <main id="lessonScreen" class="container hidden">
+    <button class="btn btn-outline" onclick="showHome()" style="margin-bottom:1rem;">← العودة لقائمة الدروس</button>
+    <div class="card">
+      <span id="lessonTag" class="tag"></span>
+      <h2 id="lessonTitle" style="color:var(--primary); font-size:1.5rem; margin-bottom:0.6rem;"></h2>
+      <p id="lessonOverview"></p>
+
+      <div class="idea-box">
+        <h3 style="color:#8a6404; font-size:1.05rem; margin-bottom:0.35rem;">💡 أهم الأفكار والتريكات (من التقييمات):</h3>
+        <ul id="lessonIdeas" style="padding-right:1.25rem;"></ul>
+      </div>
+
+      <div class="example-box">
+        <h3 style="color:var(--primary); font-size:1.02rem; margin-bottom:0.25rem;">✍️ مثال محلول:</h3>
+        <p id="lessonExample"></p>
+      </div>
+
+      <button class="btn btn-accent" onclick="startQuiz()" style="width:100%; margin-top:0.75rem;">ابدأ أسئلة التقييمات لهذا الدرس</button>
+    </div>
+  </main>
+
+  <!-- 4) شاشة الأسئلة -->
+  <main id="quizScreen" class="container hidden">
+    <button class="btn btn-outline" onclick="showLessonExplain()" style="margin-bottom:1rem;">← العودة للشرح</button>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:0.9rem; margin-bottom:0.75rem;">
+        <span id="quizLessonName"></span>
+        <span id="quizCounter"></span>
+      </div>
+      <h3 id="questionText" style="color:var(--primary); font-size:1.2rem; margin-bottom:1rem;"></h3>
+      <div id="optionsContainer"></div>
+      <div id="feedbackBox" class="feedback"></div>
+      <button id="nextBtn" class="btn btn-primary hidden" onclick="nextQuestion()" style="margin-top:1rem;">السؤال التالي</button>
+    </div>
+  </main>
+
+  <!-- 5) شاشة النتيجة -->
+  <main id="resultScreen" class="container hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="color:var(--primary); font-size:1.6rem; margin-bottom:0.5rem;">انتهيت من أسئلة الدرس!</h2>
+      <p id="resultStudentLine" style="color:var(--muted); margin-bottom:1rem;"></p>
+      <div id="resultScore" style="font-size:2.4rem; font-weight:800; color:var(--accent); margin:0.5rem 0;"></div>
+      <p id="resultAdvice" style="margin-bottom:1.5rem;"></p>
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="startQuiz()">إعادة الحل</button>
+        <button class="btn btn-primary" style="width:auto;" onclick="showHome()">العودة للدروس</button>
+      </div>
+    </div>
+
+    <div class="closing-banner">
+      <h2>الحسيني يتمنى لك التوفيق، ويرجى انتظار تصميم توقع الرياضيات</h2>
+    </div>
+  </main>
+
+  <script>
+    const lessons = [
+      {
+        id: 'kana',
+        branch: 'النحو',
+        title: 'كان وأخواتها (الناقصة والتامة)',
+        overview: 'تعمل (كان وأخواتها) كأفعال ناقصة ناسخة ترفع المبتدأ وتنصب الخبر، وقد تأتي تامة فتكتفي بمرفوعها الذي يُعرب فاعلًا.',
+        ideas: [
+          'فكرة 1 (الفرق السريع): احذف الفعل؛ إذا بقيت جملة اسمية مفيدة فالفعل ناقص، وإذا لم تعطِ معنى تامًا فالفعل تام وما بعده فاعل.',
+          'فكرة 2 (التقييمات): الأفعال (ليس، فتئ، زال) لا تأتي تامة أبدًا، وتكون ناقصة دائمًا.'
+        ],
+        example: '«ما زال الماء في الكوب» ← ناقص (الماء اسم ما زال). أما «ما زال الماء من الكوب» (بمعنى انتهى) ← فعل تام والماء فاعل.',
+        questions: [
+          {
+            q: '«اتق الله حيثما كنت» — إعراب التاء في كلمة (كنت) هو:',
+            options: ['اسم كان في محل رفع', 'فاعل في محل رفع', 'مفعول به في محل نصب', 'خبر كان'],
+            answer: 1,
+            explain: 'لأن (كان) هنا تامة بمعنى وُجدت، فتكتفي بمرفوعها ويُعرب ضمير التاء في محل رفع فاعل.'
+          },
+          {
+            q: '«أصبح الطالب مجتهدًا» — نوع الفعل (أصبح) وما بعده:',
+            options: ['تام / فاعل', 'ناقص / اسم أصبح', 'تام / مفعول به', 'مبني للمجهول / نائب فاعل'],
+            answer: 1,
+            explain: 'بحذف (أصبح) تصبح الجملة «الطالب مجتهد» وهي جملة اسمية تامة، إذن الفعل ناقص.'
+          }
+        ]
+      },
+      {
+        id: 'kada',
+        branch: 'النحو',
+        title: 'كاد وأخواتها (المقاربة والرجاء والشروع)',
+        overview: 'أفعال ناسخة تعمل عمل (كان)، لكن يشترط أن يكون خبرها جملة فعلية فعلها مضارع.',
+        ideas: [
+          'فكرة 1 (حكم اقتران الخبر بأن): يكثر مع (أوشك، عسى)، ويقل مع (كاد، كرب)، ويجب مع (حرى، اخلولق)، ويمتنع مع أفعال الشروع.',
+          'فكرة 2 (أفعال الشروع): يجب أن تكون بصيغة الماضي؛ فإذا جاءت مضارعًا فهي تامة وترفع فاعلًا.'
+        ],
+        example: '«أخذ الطالب يذاكر» (أخذ ناقص لأن الخبر مضارع). «أخذ الطالب الكتاب» (أخذ تام لأن الخبر اسم، والطالب فاعل).',
+        questions: [
+          {
+            q: 'حكم اقتران خبر (حرى واخلولق) بأن هو:',
+            options: ['يقل', 'يكثر', 'يجب', 'يمتنع'],
+            answer: 2,
+            explain: 'يجب اقتران خبر (حرى، اخلولق) بأن المصدرية دائمًا.'
+          },
+          {
+            q: '«بدأ المعلم يشرح الدرس» — إعراب كلمة (المعلم):',
+            options: ['فاعل مرفوع', 'اسم بدأ مرفوع', 'مبتدأ مرفوع', 'خبر مرفوع'],
+            answer: 0 + 1,
+            explain: 'لأن (بدأ) فعل شروع جاء ماضيًا وخبره جملة فعلية فعلها مضارع (يشرح)، فيكون ناقصًا و(المعلم) اسمه.'
+          }
+        ]
+      },
+      {
+        id: 'mushtaq',
+        branch: 'النحو',
+        title: 'إعمال المشتقات (اسم الفاعل وصيغ المبالغة واسم المفعول)',
+        overview: 'تعمل المشتقات عمل فعلها إذا كانت مقترنة بـ (أل) بدون شروط، أو نكرة بشرط دلالتها على الحال أو الاستقبال والاعتماد على مبتدأ أو نفي أو استفهام.',
+        ideas: [
+          'فكرة 1: معمول اسم الفاعل وصيغ المبالغة يكون فاعلًا أو مفعولًا به، أما معمول اسم المفعول فيكون نائب فاعل.',
+          'فكرة 2: اذا دل المشتق النكرة على الماضي (بوجود كلمة مثل: أمس) فإنه لا يعمل ويُضاف لما بعده.'
+        ],
+        example: '«محمدٌ ممنوحٌ جائزةً» ← (جائزةً) مفعول به ثانٍ، ونائب الفاعل ضمير مستتر تقديره هو.',
+        questions: [
+          {
+            q: '«ما معطًى الكسولُ جائزةً» — إعراب كلمة (الكسول):',
+            options: ['فاعل مرفوع', 'نائب فاعل مرفوع', 'مفعول به أول', 'مضاف إليه مجرور'],
+            answer: 1,
+            explain: 'كلمة (معطى) اسم مفعول عامل لاعتماده على نفي، ومرفوعه (الكسول) يُعرب نائب فاعل.'
+          },
+          {
+            q: '«يا قارئًا الدرسَ انتبه» — سبب عمل اسم الفاعل (قارئًا):',
+            options: ['مقترن بأل', 'اعتمد على نداء', 'اعتمد على نفي', 'اعتمد على موصوف'],
+            answer: 1,
+            explain: 'جاء نكرة منونة دالة على الحال/الاستقبال وسبقها حرف نداء (يا).'
+          }
+        ]
+      },
+      {
+        id: 'balagha',
+        branch: 'البلاغة',
+        title: 'التشبيه والاستعارة',
+        overview: 'التشبيه يُذكر فيه الطرفان (المشبه والمشبه به)، أما الاستعارة فتشبيه بليغ حُذف أحد طرفيه.',
+        ideas: [
+          'فكرة 1: إذا حُذف المشبه به وبقي شيء من لوازمه فهي استعارة مكنية، وإذا حُذف المشبه وصُرّح بالمشبه به فهي استعارة تصريحية.',
+          'فكرة 2: سر الجمال إما (التشخيص) مع غير العاقل بالعاقل، أو (التجسيم) مع المعنوي بالمادي، أو (التوضيح).'
+        ],
+        example: '«تبسم الفجر» ← استعارة مكنية، شُبّه الفجر بإنسان يتبسم وسر جمالها التشخيص.',
+        questions: [
+          {
+            q: '«رأيت أسدًا يدافع عن الوطن» — نوع الصورة في كلمة (أسدًا):',
+            options: ['تشبيه بليغ', 'استعارة مكنية', 'استعارة تصريحية', 'تشبيه مفصل'],
+            answer: 2,
+            explain: 'شُبّه الجندي بالأسد، وحُذف المشبه (الجندي) وصُرّح بالمشبه به (أسدًا)، فهي استعارة تصريحية.'
+          },
+          {
+            q: '«العلم نور» — نوع التشبيه:',
+            options: ['مفصل', 'مجمل', 'بليغ', 'تمثيلي'],
+            answer: 2,
+            explain: 'لأنه اشتمل على المشبه (العلم) والمشبه به (نور) فقط وحُذفت الأداة ووجه الشبه.'
+          }
+        ]
+      },
+      {
+        id: 'adab',
+        branch: 'الأدب',
+        title: 'الأدب في العصر الجاهلي وصدر الإسلام',
+        overview: 'شهد العصر الجاهلي ازدهار المعلقات والقصيدة التقليدية، ثم جاء الإسلام فهذّب الألفاظ وأضاف معاني جديدة مستمدة من القرآن والحديث.',
+        ideas: [
+          'فكرة 1: تبدأ القصيدة الجاهلية غالبًا بالبكاء على الأطلال والغزل ثم الوصف ثم الغرض الأساسي.',
+          'فكرة 2: من أغراض الشعر الجديدة في صدر الإسلام: شعر الفتوح والمغازي والدعوة إلى الفضائل.'
+        ],
+        example: 'تُعرف المعلقات بأنها قصائد طوال قيلت في العصر الجاهلي وتتميز بقوة السبك وجودة الصياغة.',
+        questions: [
+          {
+            q: 'من أهم أسباب ازدهار الخطابة في عصر صدر الإسلام:',
+            options: ['التنافس على المعلقات', 'اتساع الفتوحات والحاجة للدعوة والترغيب', 'البكاء على الأطلال', 'وصف الصحراء'],
+            answer: 1,
+            explain: 'اعتمد المسلمون على الخطابة في نشر الدعوة وتنظيم شؤون الدولة والجهاد والفتوحات.'
+          },
+          {
+            q: 'أبرز سمة تبدأ بها غالبية القصائد في العصر الجاهلي:',
+            options: ['وصف المعارك', 'الحكمة في المطلع', 'الوقوف على الأطلال والغزل', 'المدح المباشر'],
+            answer: 2,
+            explain: 'كان منهج القصيدة الجاهلية التقليدي يبدأ بالغزل والوقوف على الأطلال.'
+          }
+        ]
+      }
+    ];
+
+    let studentName = localStorage.getItem('hs_student_name') || '';
+    let progress = JSON.parse(localStorage.getItem('hs_arabic_progress') || '{}');
+    let currentLesson = null;
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function init() {
+      if (studentName) {
+        showHome();
+      } else {
+        document.getElementById('welcomeScreen').classList.remove('hidden');
+      }
+    }
+
+    function enterPlatform() {
+      const val = document.getElementById('studentNameInput').value.trim();
+      const err = document.getElementById('nameError');
+      if (!val) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      studentName = val;
+      localStorage.setItem('hs_student_name', studentName);
+      showHome()
